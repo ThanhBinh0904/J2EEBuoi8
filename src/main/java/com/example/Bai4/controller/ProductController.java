@@ -19,8 +19,26 @@ public class ProductController {
     private CategoryService categoryService;
 
     @GetMapping
-    public String listProducts(Model model){
-        model.addAttribute("products", productService.getAllProducts());
+    public String listProducts(
+            Model model,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Integer categoryId,
+            @RequestParam(defaultValue = "asc") String sortDir,
+            @RequestParam(defaultValue = "0") int page
+    ) {
+        int pageSize = 5;
+        var products = productService.searchProducts(keyword, categoryId, sortDir, page, pageSize);
+
+        model.addAttribute("products", products.getContent());
+        model.addAttribute("currentPage", products.getNumber());
+        model.addAttribute("totalPages", products.getTotalPages());
+        model.addAttribute("totalItems", products.getTotalElements());
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("selectedCategoryId", categoryId);
+        model.addAttribute("sortDir", sortDir);
+        model.addAttribute("categories", categoryService.getAllCategories());
+        model.addAttribute("pageSize", pageSize);
+
         return "product/list";
     }
 

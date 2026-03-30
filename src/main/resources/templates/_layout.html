@@ -42,7 +42,7 @@
             <td th:text="${p.name}"></td>
 
             <td>
-                <img th:src="@{/images/{img}(img=${p.image})}" width="100">
+                <img th:src="${p.image.startsWith('http')} ? p.image : @{/images/{img}(img=${p.image})}" width="100">
             </td>
 
             <td th:text="${p.price}"></td>

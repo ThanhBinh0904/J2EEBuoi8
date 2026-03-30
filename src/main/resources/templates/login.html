@@ -15,6 +15,8 @@
     <h3 class="mb-3">Login</h3>
 
     <form th:action="@{/login}" method="post">
+        <div th:if="${param.error}" class="alert alert-danger">Tên đăng nhập hoặc mật khẩu không đúng.</div>
+        <div th:if="${param.logout}" class="alert alert-success">Bạn đã đăng xuất thành công.</div>
 
         <div class="mb-3">
             <input type="text" name="username" class="form-control" placeholder="Username">
@@ -27,7 +29,6 @@
         <button class="btn btn-primary w-100">
             Login
         </button>
-
     </form>
 
 </div>
